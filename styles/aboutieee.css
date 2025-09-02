@@ -1,0 +1,221 @@
+/* =================================
+   STYLES FOR ABOUT IEEE PAGE
+   ================================= */
+
+/* ===== ABOUT IEEE HERO SECTION ===== */
+.about-hero {
+    padding-top: 150px; /* Space for the fixed navbar */
+    padding-bottom: 80px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    text-align: center;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.about-hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.about-hero-logo {
+    max-width: 250px;
+    margin: 0 auto 2rem;
+}
+
+.about-hero-logo img {
+    width: 100%;
+    object-fit: contain;
+}
+
+
+/* ===== IEEE MISSION & VISION SECTION ===== */
+.ieee-core {
+    padding: 60px 0;
+    background: var(--white);
+}
+
+.core-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.core-card {
+    background: var(--gray-50);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition-medium);
+}
+
+.core-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-soft);
+    border-color: var(--primary-blue);
+}
+
+.core-icon {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+}
+
+.core-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.core-card p {
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+
+/* ===== IEEE HISTORY SECTION ===== */
+.ieee-history {
+    padding: 80px 0;
+    background: var(--gray-50);
+}
+
+.history-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* The vertical line */
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    height: 100%;
+    width: 4px;
+    background: var(--gray-200);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    padding-left: 60px; /* Space for the dot and line */
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 44px; /* Diameter of the dot's container */
+    height: 44px;
+    background: var(--gray-200);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-medium);
+}
+
+/* The inner colored dot */
+.timeline-dot::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    transition: var(--transition-medium);
+}
+
+.timeline-item:hover .timeline-dot {
+    background: var(--primary-blue);
+}
+
+.timeline-item:hover .timeline-dot::after {
+    background: var(--white);
+    transform: scale(1.1);
+}
+
+.timeline-content {
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+.timeline-content h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Responsive adjustments for the timeline */
+@media (max-width: 768px) {
+    .history-timeline::before {
+        left: 10px;
+    }
+    .timeline-item {
+        padding-left: 40px;
+    }
+    .timeline-dot {
+        width: 32px;
+        height: 32px;
+        left: -5px; /* Adjust position */
+    }
+    .timeline-dot::after {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* =================================
+   NAVBAR OVERRIDE FOR ABOUT PAGE
+   ================================= */
+
+/* This targets the navbar ONLY on the page with <body class="about-page"> */
+.about-page .navbar {
+    background: rgba(17, 24, 39, 0.95); /* Dark charcoal color */
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-strong);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Makes the links white on the dark navbar */
+.about-page .navbar .nav-link {
+    color: var(--white);
+}
+
+/* Changes the link hover color for better visibility */
+.about-page .navbar .nav-link:hover {
+    color: var(--electric-blue);
+}
+
+/* Ensures the logo stays white against the dark background */
+.about-page .navbar .nav-logo img {
+    filter: brightness(0) invert(1);
+}
+
+/* Makes the mobile hamburger menu icon white */
+.about-page .navbar .bar {
+    background: var(--white);
+}
+
